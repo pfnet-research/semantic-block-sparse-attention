@@ -10,6 +10,10 @@ The plugin groups prompt keys into semantic blocks in each full-attention layer.
 Each query attends to the blocks whose centroids match it best, reducing the cost of both prefill and decode.
 No training or changes to the model weights are required.
 
+![Prompt keys are clustered into semantic blocks, queries select blocks by centroid scores, and attention uses the selected keys and recent tokens](assets/readme/figure-2-method.svg)
+
+*Semantic block construction, selection, and attention. [Fig. 2 in the paper](https://arxiv.org/html/2611.04313v1#S2.F2).*
+
 The code was rewritten for public release with the help of a coding agent.
 
 ## Quick start
@@ -78,6 +82,10 @@ The paper benchmarks Qwen3.5-4B and Qwen3.5-35B-A3B on one NVIDIA H200.
 Compared with dense attention, whole-model prefill is 2.3–2.4× faster and decoding is 1.7–2.0× faster at 512K tokens. At 1M tokens, prefill is 2.9–3.0× faster.
 The timings include the cost of building and using the index.
 
+![Prefill and decoding latency versus prompt length for dense and sparse attention on Qwen3.5-4B and Qwen3.5-35B-A3B](assets/readme/figure-1-latency.svg)
+
+*Prefill and decode latency by prompt length on one H200. [Fig. 1 in the paper](https://arxiv.org/html/2611.04313v1#S1.F1).*
+
 [REPRODUCE.md](REPRODUCE.md) covers the evaluations (RULER, MRCR, LongBench v2), latency measurements, settings and differences from the paper.
 
 ## Citation
@@ -97,3 +105,6 @@ The timings include the cost of building and using the index.
 ## License
 
 BSD 3-Clause. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists the code adapted from other projects.
+
+The figures are from the cited paper and are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Fig. 2 has a white background added for readability in dark mode.
