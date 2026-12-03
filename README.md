@@ -82,7 +82,7 @@ The paper benchmarks Qwen3.5-4B and Qwen3.5-35B-A3B on one NVIDIA H200.
 Compared with dense attention, whole-model prefill is 2.3–2.4× faster and decoding is 1.7–2.0× faster at 512K tokens. At 1M tokens, prefill is 2.9–3.0× faster.
 The timings include the cost of building and using the index.
 
-![Prefill and decoding latency versus prompt length for dense and sparse attention on Qwen3.5-4B and Qwen3.5-35B-A3B](assets/readme/figure-1-latency.svg)
+<img src="assets/readme/figure-1-latency.svg" alt="Prefill and decoding latency versus prompt length for dense and sparse attention on Qwen3.5-4B and Qwen3.5-35B-A3B" width="100%">
 
 *Prefill and decode latency by prompt length on one H200. [Fig. 1 in the paper](https://arxiv.org/html/2611.04313v1#S1.F1).*
 
