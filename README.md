@@ -10,7 +10,7 @@ The plugin groups prompt keys into semantic blocks in each full-attention layer.
 Each query attends to the blocks whose centroids match it best, reducing the cost of both prefill and decode.
 No training or changes to the model weights are required.
 
-![Prompt keys are clustered into semantic blocks, queries select blocks by centroid scores, and attention uses the selected keys and recent tokens](assets/readme/figure-2-method.svg)
+<img src="assets/readme/figure-2-method.svg" alt="Prompt keys are clustered into semantic blocks, queries select blocks by centroid scores, and attention uses the selected keys and recent tokens" width="100%">
 
 *Semantic block construction, selection, and attention. [Fig. 2 in the paper](https://arxiv.org/html/2611.04313v1#S2.F2).*
 
