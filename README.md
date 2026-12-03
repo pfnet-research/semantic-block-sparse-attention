@@ -2,9 +2,9 @@
 
 This is a vLLM plugin for long-context inference with sparse attention, based on the paper:
 
-> **Coarse Semantic Blocks for Efficient Training-Free Sparse Attention**
+> **[Coarse Semantic Blocks for Efficient Training-Free Sparse Attention](https://arxiv.org/abs/2611.04313)**
 >
-> Sosuke Kobayashi, Shoichiro Yamaguchi, Seiya Tokui
+> Sosuke Kobayashi, Shoichiro Yamaguchi, Seiya Tokui. arXiv:2611.04313 (2026).
 
 The plugin groups prompt keys into semantic blocks in each full-attention layer.
 Each query attends to the blocks whose centroids match it best, reducing the cost of both prefill and decode.
@@ -74,7 +74,25 @@ It is not supported for Nemotron.
 
 ## Reproducing the paper
 
+The paper benchmarks Qwen3.5-4B and Qwen3.5-35B-A3B on one NVIDIA H200.
+Compared with dense attention, whole-model prefill is 2.3–2.4× faster and decoding is 1.7–2.0× faster at 512K tokens. At 1M tokens, prefill is 2.9–3.0× faster.
+The timings include the cost of building and using the index.
+
 [REPRODUCE.md](REPRODUCE.md) covers the evaluations (RULER, MRCR, LongBench v2), latency measurements, settings and differences from the paper.
+
+## Citation
+
+```bibtex
+@misc{kobayashi2026coarsesemanticblocks,
+  title = {Coarse Semantic Blocks for Efficient Training-Free Sparse Attention},
+  author = {Kobayashi, Sosuke and Yamaguchi, Shoichiro and Tokui, Seiya},
+  year = {2026},
+  eprint = {2611.04313},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2611.04313}
+}
+```
 
 ## License
 
